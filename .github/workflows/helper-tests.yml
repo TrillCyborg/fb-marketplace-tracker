@@ -1,0 +1,22 @@
+name: Helper Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  helper-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: helper/package-lock.json
+      - run: npm --prefix helper ci --ignore-scripts
+      - run: npm --prefix helper test

@@ -1,0 +1,20 @@
+{
+  "name": "fb-marketplace-helper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright Chrome helper for Facebook Marketplace listing snapshots",
+  "bin": {
+    "fb-marketplace-helper": "./bin/cli.js"
+  },
+  "scripts": {
+    "test": "node --test test/**/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cheerio": "1.0.0",
+    "playwright-core": "1.52.0"
+  }
+}

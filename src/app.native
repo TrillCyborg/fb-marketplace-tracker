@@ -1,0 +1,79 @@
+<column gap="12" padding="14">
+  <row gap="8" cross="center">
+    <column gap="2" grow="1">
+      <text size="heading">Marketplace</text>
+      <text>Active listings and unread buyer conversations</text>
+    </column>
+    <button size="sm" variant="ghost" on-press="refresh_now" label="Refresh Marketplace listings">Refresh</button>
+    <button size="sm" variant="ghost" on-press="hide_window" label="Hide Marketplace Tracker">Close</button>
+  </row>
+
+  <if test="{isLoading}">
+    <panel padding="12">
+      <column gap="6">
+        <text>Loading Marketplace listings…</text>
+        <spinner label="Loading Marketplace listings" />
+      </column>
+    </panel>
+  </if>
+
+  <if test="{isAuthRequired}">
+    <panel padding="12">
+      <column gap="8">
+        <text>Facebook sign-in required</text>
+        <text>Use the dedicated Chrome profile, then close Chrome when sign-in is complete.</text>
+        <button variant="primary" on-press="sign_in">Sign In</button>
+      </column>
+    </panel>
+  </if>
+
+  <if test="{isStale}">
+    <panel padding="10">
+      <column gap="4">
+        <badge variant="secondary">Stale data</badge>
+        <text>{errorMessage}</text>
+      </column>
+    </panel>
+  </if>
+
+  <if test="{hasError}">
+    <panel padding="12">
+      <column gap="8">
+        <text>Marketplace could not be refreshed</text>
+        <text>{errorMessage}</text>
+        <button variant="secondary" on-press="refresh_now">Try Again</button>
+      </column>
+    </panel>
+  </if>
+
+  <if test="{isEmpty}">
+    <panel padding="16" grow="1">
+      <column gap="6" main="center" cross="center">
+        <text>No active listings</text>
+        <text>Your active Marketplace listings will appear here.</text>
+      </column>
+    </panel>
+  </if>
+
+  <if test="{hasListings}">
+    <scroll grow="1">
+      <column gap="6">
+        <for each="listings" as="listing" key="id">
+          <list-item on-press="open_inbox" on-submit="open_inbox" label="{listing.accessibility_label}">
+            <row gap="10" cross="center" padding="10">
+              <column gap="3" grow="1">
+                <text>{listing.title}</text>
+                <text>{listing.price} · Active</text>
+              </column>
+              <badge variant="{listing.badge_variant}" label="{listing.badge_accessibility_label}">{listing.badge_text}</badge>
+            </row>
+          </list-item>
+        </for>
+      </column>
+    </scroll>
+  </if>
+
+  <if test="{hasListings}">
+    <status-bar>Updated {fetchedAt} · Select a listing to open the selling inbox</status-bar>
+  </if>
+</column>
